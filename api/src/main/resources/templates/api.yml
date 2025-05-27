@@ -1,0 +1,277 @@
+openapi: 3.0.3
+info:
+  title: Employee API
+  version: 1.0.0
+paths:
+  /login:
+    post:
+      tags: [Authentication]
+      summary: User login
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                username: { type: string }
+                password: { type: string }
+              required: [username, password]
+      responses:
+        '200':
+          description: Successful login
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthTokens'
+
+  /refresh:
+    post:
+      tags: [Authentication]
+      summary: Refresh access token
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                refreshToken: { type: string }
+              required: [refreshToken]
+      responses:
+        '200':
+          description: New access token generated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccessToken'
+
+  /employee:
+    post:
+      tags: [Employees]
+      summary: Create new employee(s)
+      security: [ { bearerAuth: [] } ]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EmployeeRequest'
+      responses:
+        '201':
+          description: Employee(s) created successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                  count:
+                    type: integer
+              example:
+                message: "1 employee(s) created successfully"
+                count: 1
+
+  /employee/{id}:
+    get:
+      tags: [Employees]
+      summary: Get employee by ID
+      security: [ { bearerAuth: [] } ]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: Employee data
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Employee'
+
+  /employee/{id}/html:
+    get:
+      tags: [Employees]
+      summary: Get employee HTML page
+      security: [ { bearerAuth: [] } ]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: HTML representation of employee
+          content:
+            text/html:
+              schema:
+                type: string
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    AuthTokens:
+      type: object
+      properties:
+        accessToken:
+          type: string
+        refreshToken:
+          type: string
+    AccessToken:
+      type: object
+      properties:
+        accessToken:
+          type: string
+    EmployeeRequest:
+      type: object
+      properties:
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Employee'
+        info:
+          $ref: '#/components/schemas/Info'
+    Employee:
+      type: object
+      properties:
+        gender:
+          type: string
+        name:
+          $ref: '#/components/schemas/Name'
+        location:
+          $ref: '#/components/schemas/Location'
+        email:
+          type: string
+          format: email
+        login:
+          $ref: '#/components/schemas/Login'
+        dob:
+          $ref: '#/components/schemas/Dob'
+        registered:
+          $ref: '#/components/schemas/Registered'
+        phone:
+          type: string
+        cell:
+          type: string
+        id:
+          $ref: '#/components/schemas/Id'
+        picture:
+          $ref: '#/components/schemas/Picture'
+        nat:
+          type: string
+    Name:
+      type: object
+      properties:
+        title:
+          type: string
+        first:
+          type: string
+        last:
+          type: string
+    Location:
+      type: object
+      properties:
+        street:
+          $ref: '#/components/schemas/Street'
+        city:
+          type: string
+        state:
+          type: string
+        country:
+          type: string
+        postcode:
+          type: string
+        coordinates:
+          $ref: '#/components/schemas/Coordinates'
+        timezone:
+          $ref: '#/components/schemas/Timezone'
+    Street:
+      type: object
+      properties:
+        number:
+          type: integer
+        name:
+          type: string
+    Coordinates:
+      type: object
+      properties:
+        latitude:
+          type: string
+        longitude:
+          type: string
+    Timezone:
+      type: object
+      properties:
+        offset:
+          type: string
+        description:
+          type: string
+    Login:
+      type: object
+      properties:
+        uuid:
+          type: string
+        username:
+          type: string
+        password:
+          type: string
+        salt:
+          type: string
+        md5:
+          type: string
+        sha1:
+          type: string
+        sha256:
+          type: string
+    Dob:
+      type: object
+      properties:
+        date:
+          type: string
+          format: date-time
+        age:
+          type: integer
+    Registered:
+      type: object
+      properties:
+        date:
+          type: string
+          format: date-time
+        age:
+          type: integer
+    Id:
+      type: object
+      properties:
+        name:
+          type: string
+        value:
+          type: string
+    Picture:
+      type: object
+      properties:
+        large:
+          type: string
+          format: uri
+        medium:
+          type: string
+          format: uri
+        thumbnail:
+          type: string
+          format: uri
+    Info:
+      type: object
+      properties:
+        seed:
+          type: string
+        results:
+          type: integer
+        page:
+          type: integer
+        version:
+          type: string
