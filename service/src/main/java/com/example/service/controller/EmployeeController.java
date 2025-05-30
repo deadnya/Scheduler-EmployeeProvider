@@ -5,12 +5,12 @@ import checkpoint3.common.api.EmployeeApi;
 import checkpoint3.common.api.EmployeePost201Response;
 import checkpoint3.common.api.EmployeeRequest;
 import org.springframework.http.ResponseEntity;
-import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.context.request.NativeWebRequest;
 
 import java.util.Optional;
 
-@Controller
+@RestController
 public class EmployeeController implements EmployeeApi {
     @Override
     public Optional<NativeWebRequest> getRequest() {

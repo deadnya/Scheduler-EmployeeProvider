@@ -12,6 +12,7 @@ services:
       - DATABASE_USERNAME=postgres
       - DATABASE_PASSWORD=postgres
       - SPRING_KAFKA_BOOTSTRAP_SERVERS=broker:29092
+      - JWT_SECRET=4bb6d1dfbafb64a681139d1586b6f1160d18159afd57c8c79136d7490630407c
     depends_on:
       - broker
       - checkpoint3_db
