@@ -106,7 +106,7 @@ public class JwtTokenService {
         return Keys.hmacShaKeyFor(keyBytes);
     }
 
-    @Scheduled(fixedRate = 24 * 60 * 60 * 1000)
+    @Scheduled(fixedRateString = "${app.jwt.expired-tokens-cleanup-ms}")
     public void cleanupExpiredTokens() {
         tokenRepository.deleteByExpirationDateBefore(Instant.now());
     }

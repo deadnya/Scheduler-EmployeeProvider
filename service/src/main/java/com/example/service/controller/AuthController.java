@@ -1,30 +1,28 @@
 package com.example.service.controller;
 
+import checkpoint3.common.api.AuthApi;
+import checkpoint3.common.api.AuthResponseDTO;
+import checkpoint3.common.api.LoginRequestDTO;
+import checkpoint3.common.api.RefreshRequestDTO;
 import com.example.service.service.AuthService;
-import com.example.service.tempdto.AuthResponse;
-import com.example.service.tempdto.LoginRequest;
-import com.example.service.tempdto.RefreshRequest;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/api/auth")
 @RequiredArgsConstructor
-public class AuthController {
+public class AuthController implements AuthApi {
 
     private final AuthService authService;
 
-    @PostMapping("/login")
-    public ResponseEntity<AuthResponse> login(@RequestBody LoginRequest request) {
-        return ResponseEntity.ok(authService.login(request));
+    @Override
+    public ResponseEntity<AuthResponseDTO> authLoginPost(@Valid LoginRequestDTO loginRequestDTO) {
+        return ResponseEntity.ok(authService.login(loginRequestDTO));
     }
 
-    @PostMapping("/refresh")
-    public ResponseEntity<AuthResponse> refresh(@RequestBody RefreshRequest request) {
-        return ResponseEntity.ok(authService.refresh(request));
+    @Override
+    public ResponseEntity<AuthResponseDTO> authRefreshPost(@Valid RefreshRequestDTO refreshRequestDTO) {
+        return ResponseEntity.ok(authService.refresh(refreshRequestDTO));
     }
 }

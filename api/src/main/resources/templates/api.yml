@@ -1,171 +1,218 @@
-openapi: 3.0.3
+openapi: 3.0.4
 info:
   title: Employee API
   version: 1.0.0
+
 paths:
-  /login:
-    post:
-      tags: [Authentication]
-      summary: User login
-      requestBody:
-        required: true
-        content:
-          application/x-www-form-urlencoded:
-            schema:
-              type: object
-              properties:
-                username: { type: string }
-                password: { type: string }
-              required: [username, password]
-      responses:
-        '200':
-          description: Successful login
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/AuthTokens'
-
-  /refresh:
-    post:
-      tags: [Authentication]
-      summary: Refresh access token
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              properties:
-                refreshToken: { type: string }
-              required: [refreshToken]
-      responses:
-        '200':
-          description: New access token generated
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/AccessToken'
-
   /employee:
     post:
-      tags: [Employees]
-      summary: Create new employee(s)
-      security: [ { bearerAuth: [] } ]
+      summary: Create a new employee
+      description: Creates a new user (admin only)
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/EmployeeRequest'
+              $ref: '#/components/schemas/UserDTO'
       responses:
         '201':
-          description: Employee(s) created successfully
+          description: Employee created successfully
           content:
             application/json:
               schema:
-                type: object
-                properties:
-                  message:
-                    type: string
-                  count:
-                    type: integer
-              example:
-                message: "1 employee(s) created successfully"
-                count: 1
+                $ref: '#/components/schemas/UserDTO'
+        '403':
+          description: Forbidden
+        '401':
+          description: Unauthorized
+
+      security:
+        - bearerAuth: []
 
   /employee/{id}:
     get:
-      tags: [Employees]
       summary: Get employee by ID
-      security: [ { bearerAuth: [] } ]
+      description: Returns user data (authorized user only)
       parameters:
         - name: id
           in: path
           required: true
-          schema: { type: string }
+          schema:
+            type: string
       responses:
         '200':
-          description: Employee data
+          description: Successful operation
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Employee'
+                $ref: '#/components/schemas/UserDTO'
+        '404':
+          description: Employee not found
+        '401':
+          description: Unauthorized
+
+      security:
+        - bearerAuth: []
 
   /employee/{id}/html:
     get:
-      tags: [Employees]
-      summary: Get employee HTML page
-      security: [ { bearerAuth: [] } ]
+      summary: Get employee HTML representation
+      description: Returns user data as HTML page (authorized user only)
       parameters:
         - name: id
           in: path
           required: true
-          schema: { type: string }
+          schema:
+            type: string
       responses:
         '200':
-          description: HTML representation of employee
+          description: Successful operation
           content:
             text/html:
               schema:
                 type: string
+        '404':
+          description: Employee not found
+        '401':
+          description: Unauthorized
+
+      security:
+        - bearerAuth: []
+
+  /auth/login:
+    post:
+      summary: Authenticate user
+      description: Authenticate with username/password to get tokens
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequestDTO'
+      responses:
+        '200':
+          description: Authentication successful
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthResponseDTO'
+        '401':
+          description: Invalid credentials
+
+  /auth/refresh:
+    post:
+      summary: Refresh authentication tokens
+      description: Get new access/refresh tokens using refresh token
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RefreshRequestDTO'
+      responses:
+        '200':
+          description: Token refresh successful
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthResponseDTO'
+        '401':
+          description: Invalid refresh token
+
+  /auth/logout:
+    post:
+      summary: Log out user
+      description: Invalidate authentication tokens
+      responses:
+        '200':
+          description: Logout successful
+        '401':
+          description: Unauthorized
+
+      security:
+        - bearerAuth: []
 
 components:
-  securitySchemes:
-    bearerAuth:
-      type: http
-      scheme: bearer
-      bearerFormat: JWT
   schemas:
-    AuthTokens:
+    AuthResponseDTO:
       type: object
       properties:
         accessToken:
           type: string
         refreshToken:
           type: string
-    AccessToken:
+
+    LoginRequestDTO:
       type: object
       properties:
-        accessToken:
+        username:
           type: string
-    EmployeeRequest:
+        password:
+          type: string
+      required:
+        - username
+        - password
+
+    RefreshRequestDTO:
       type: object
       properties:
-        results:
+        refreshToken:
+          type: string
+      required:
+        - refreshToken
+
+    UserDTO:
+      type: object
+      properties:
+        id:
+          type: string
+          readOnly: true
+        roles:
           type: array
           items:
-            $ref: '#/components/schemas/Employee'
-        info:
-          $ref: '#/components/schemas/Info'
-    Employee:
-      type: object
-      properties:
+            $ref: '#/components/schemas/Role'
         gender:
-          type: string
+          $ref: '#/components/schemas/Gender'
         name:
-          $ref: '#/components/schemas/Name'
+          $ref: '#/components/schemas/NameDTO'
         location:
-          $ref: '#/components/schemas/Location'
+          $ref: '#/components/schemas/LocationDTO'
         email:
           type: string
-          format: email
         login:
-          $ref: '#/components/schemas/Login'
+          $ref: '#/components/schemas/LoginDTO'
         dob:
-          $ref: '#/components/schemas/Dob'
+          $ref: '#/components/schemas/YearsPassedDTO'
         registered:
-          $ref: '#/components/schemas/Registered'
+          $ref: '#/components/schemas/YearsPassedDTO'
         phone:
           type: string
         cell:
           type: string
-        id:
-          $ref: '#/components/schemas/Id'
+        userId:
+          $ref: '#/components/schemas/UserIDDTO'
         picture:
-          $ref: '#/components/schemas/Picture'
+          $ref: '#/components/schemas/PictureDTO'
         nat:
           type: string
-    Name:
+      required:
+        - email
+        - login
+
+    Role:
+      type: object
+      properties:
+        id:
+          type: string
+        role:
+          type: string
+          enum: [ADMIN, USER]
+
+    Gender:
+      type: string
+      enum: [female, male]
+
+    NameDTO:
       type: object
       properties:
         title:
@@ -174,11 +221,12 @@ components:
           type: string
         last:
           type: string
-    Location:
+
+    LocationDTO:
       type: object
       properties:
         street:
-          $ref: '#/components/schemas/Street'
+          $ref: '#/components/schemas/StreetDTO'
         city:
           type: string
         state:
@@ -186,50 +234,39 @@ components:
         country:
           type: string
         postcode:
-          type: string
-        coordinates:
-          $ref: '#/components/schemas/Coordinates'
-        timezone:
-          $ref: '#/components/schemas/Timezone'
-    Street:
-      type: object
-      properties:
-        number:
           type: integer
-        name:
-          type: string
-    Coordinates:
+        coordinates:
+          $ref: '#/components/schemas/CoordinatesDTO'
+        timezone:
+          $ref: '#/components/schemas/TimezoneDTO'
+
+    LoginDTO:
       type: object
       properties:
-        latitude:
-          type: string
-        longitude:
-          type: string
-    Timezone:
-      type: object
-      properties:
-        offset:
-          type: string
-        description:
-          type: string
-    Login:
-      type: object
-      properties:
-        uuid:
-          type: string
         username:
           type: string
         password:
           type: string
+        uuid:
+          type: string
+          readOnly: true
         salt:
           type: string
+          readOnly: true
         md5:
           type: string
+          readOnly: true
         sha1:
           type: string
+          readOnly: true
         sha256:
           type: string
-    Dob:
+          readOnly: true
+      required:
+        - username
+        - password
+
+    YearsPassedDTO:
       type: object
       properties:
         date:
@@ -237,41 +274,51 @@ components:
           format: date-time
         age:
           type: integer
-    Registered:
-      type: object
-      properties:
-        date:
-          type: string
-          format: date-time
-        age:
-          type: integer
-    Id:
+
+    UserIDDTO:
       type: object
       properties:
         name:
           type: string
         value:
           type: string
-    Picture:
+
+    PictureDTO:
       type: object
       properties:
         large:
           type: string
-          format: uri
         medium:
           type: string
-          format: uri
         thumbnail:
           type: string
-          format: uri
-    Info:
+
+    StreetDTO:
       type: object
       properties:
-        seed:
-          type: string
-        results:
+        number:
           type: integer
-        page:
-          type: integer
-        version:
+        name:
           type: string
+
+    CoordinatesDTO:
+      type: object
+      properties:
+        latitude:
+          type: number
+          format: float
+        longitude:
+          type: number
+          format: float
+
+    TimezoneDTO:
+      type: object
+      properties:
+        timezoneOffset:
+          type: string
+        timezoneDescription:
+          type: string
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
