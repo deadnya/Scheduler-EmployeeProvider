@@ -18,7 +18,11 @@ public class RandomUserGeneration {
     @Column(length = 32)
     private String id;
 
-    @OneToMany(mappedBy = "randomUserGeneration")
+    @OneToMany(
+            mappedBy = "randomUserGeneration",
+            cascade = CascadeType.ALL,
+            orphanRemoval = true
+    )
     private List<User> users;
 
     @Embedded

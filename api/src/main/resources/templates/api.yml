@@ -13,18 +13,34 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UserDTO'
+              $ref: '#/components/schemas/UserCreateDTO'
       responses:
         '201':
           description: Employee created successfully
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/UserDTO'
+                $ref: '#/components/schemas/CreateResponseDTO'
         '403':
           description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDTO'
+              example:
+                statusCode: 403
+                errors:
+                  - "Forbidden"
         '401':
           description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDTO'
+              example:
+                statusCode: 401
+                errors:
+                  - "Unauthorized"
 
       security:
         - bearerAuth: []
@@ -50,6 +66,14 @@ paths:
           description: Employee not found
         '401':
           description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDTO'
+              example:
+                statusCode: 401
+                errors:
+                  - "Unauthorized"
 
       security:
         - bearerAuth: []
@@ -73,8 +97,24 @@ paths:
                 type: string
         '404':
           description: Employee not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDTO'
+              example:
+                statusCode: 404
+                errors:
+                  - "Employee with id: 1 not found"
         '401':
           description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDTO'
+              example:
+                statusCode: 401
+                errors:
+                  - "Unauthorized"
 
       security:
         - bearerAuth: []
@@ -98,6 +138,14 @@ paths:
                 $ref: '#/components/schemas/AuthResponseDTO'
         '401':
           description: Invalid credentials
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDTO'
+              example:
+                statusCode: 401
+                errors:
+                  - "Unauthorized"
 
   /auth/refresh:
     post:
@@ -118,6 +166,14 @@ paths:
                 $ref: '#/components/schemas/AuthResponseDTO'
         '401':
           description: Invalid refresh token
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDTO'
+              example:
+                statusCode: 401
+                errors:
+                  - "Unauthorized"
 
   /auth/logout:
     post:
@@ -128,18 +184,45 @@ paths:
           description: Logout successful
         '401':
           description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDTO'
+              example:
+                statusCode: 401
+                errors:
+                  - "Unauthorized"
 
       security:
         - bearerAuth: []
 
 components:
   schemas:
+    ErrorDTO:
+      type: object
+      properties:
+        statusCode:
+          type: integer
+          description: HTTP status code of the error.
+          example: 400
+        errors:
+          type: array
+          items:
+            type: string
+            description: List of error messages.
+            example: "Invalid request body: value is required."
     AuthResponseDTO:
       type: object
       properties:
         accessToken:
           type: string
         refreshToken:
+          type: string
+
+    CreateResponseDTO:
+      type: object
+      properties:
+        id:
           type: string
 
     LoginRequestDTO:
@@ -170,7 +253,7 @@ components:
         roles:
           type: array
           items:
-            $ref: '#/components/schemas/Role'
+            $ref: '#/components/schemas/RoleType'
         gender:
           $ref: '#/components/schemas/Gender'
         name:
@@ -199,14 +282,44 @@ components:
         - email
         - login
 
-    Role:
+    UserCreateDTO:
       type: object
       properties:
-        id:
+        roles:
+          type: array
+          items:
+            $ref: '#/components/schemas/RoleType'
+        gender:
+          $ref: '#/components/schemas/Gender'
+        name:
+          $ref: '#/components/schemas/NameDTO'
+        location:
+          $ref: '#/components/schemas/LocationDTO'
+        email:
           type: string
-        role:
+        login:
+          $ref: '#/components/schemas/LoginDTO'
+        dob:
+          $ref: '#/components/schemas/YearsPassedDTO'
+        registered:
+          $ref: '#/components/schemas/YearsPassedDTO'
+        phone:
           type: string
-          enum: [ADMIN, USER]
+        cell:
+          type: string
+        userId:
+          $ref: '#/components/schemas/UserIDDTO'
+        picture:
+          $ref: '#/components/schemas/PictureDTO'
+        nat:
+          type: string
+      required:
+        - email
+        - login
+
+    RoleType:
+      type: string
+      enum: [ ADMIN, USER ]
 
     Gender:
       type: string
@@ -249,22 +362,14 @@ components:
           type: string
         uuid:
           type: string
-          readOnly: true
         salt:
           type: string
-          readOnly: true
         md5:
           type: string
-          readOnly: true
         sha1:
           type: string
-          readOnly: true
         sha256:
           type: string
-          readOnly: true
-      required:
-        - username
-        - password
 
     YearsPassedDTO:
       type: object

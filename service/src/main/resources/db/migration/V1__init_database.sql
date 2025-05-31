@@ -70,6 +70,15 @@ CREATE TABLE IF NOT EXISTS tokens (
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 );
 
+CREATE TABLE IF NOT EXISTS outbox (
+    id VARCHAR(32) PRIMARY KEY,
+    topic VARCHAR(255) NOT NULL,
+    payload JSONB,
+    create_time TIMESTAMP NOT NULL,
+    processed BOOLEAN NOT NULL DEFAULT false,
+    processed_at TIMESTAMP
+);
+
 INSERT INTO roles (id, role)
 VALUES
     ('6ba7b8109dad11d180b400c04fd430c8', 'ADMIN'),
