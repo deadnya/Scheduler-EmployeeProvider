@@ -13,6 +13,18 @@ import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.stereotype.Service;
 
+/**
+ * Implementation of authentication service handling user login and token refresh operations.
+ * <p>
+ * This service provides core authentication functionality including:
+ * <ul>
+ *   <li>User authentication with credentials</li>
+ *   <li>JWT token generation and issuance</li>
+ *   <li>Refresh token validation and access token renewal</li>
+ *   <li>Token persistence management</li>
+ * </ul>
+ * </p>
+ */
 @Service
 @RequiredArgsConstructor
 public class AuthServiceImpl implements AuthService {

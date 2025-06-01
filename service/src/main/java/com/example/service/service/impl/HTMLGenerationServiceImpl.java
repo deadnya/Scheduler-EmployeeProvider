@@ -11,6 +11,23 @@ import org.springframework.web.servlet.view.freemarker.FreeMarkerConfigurer;
 
 import java.util.Map;
 
+/**
+ * Service implementation for generating HTML content using FreeMarker templates.
+ * <p>
+ * This service provides functionality to transform data objects into HTML representations
+ * by processing FreeMarker templates. It handles template loading, variable binding,
+ * and template processing.
+ * </p>
+ *
+ * <p>Key features:
+ * <ul>
+ *   <li>Integration with Spring's FreeMarker configuration</li>
+ *   <li>Template processing with data binding</li>
+ *   <li>Exception handling for template processing errors</li>
+ *   <li>Support for custom template selection</li>
+ * </ul>
+ * </p>
+ */
 @Service
 @RequiredArgsConstructor
 public class HTMLGenerationServiceImpl implements HTMLGenerationService {

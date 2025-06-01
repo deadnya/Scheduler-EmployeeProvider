@@ -20,8 +20,24 @@ import org.springframework.stereotype.Service;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
-import java.util.stream.Collectors;
 
+/**
+ * Service implementation for user management operations.
+ * <p>
+ * This service handles core user-related business logic including:
+ * <ul>
+ *   <li>User retrieval by username or ID</li>
+ *   <li>User creation with validation</li>
+ *   <li>Role assignment and validation</li>
+ *   <li>Name and username uniqueness checks</li>
+ *   <li>Integration with random generation service</li>
+ * </ul>
+ * </p>
+ *
+ * <p>The service ensures data consistency through proper validation
+ * and transactional boundaries where needed.
+ * </p>
+ */
 @Service
 @RequiredArgsConstructor
 public class UserServiceImpl implements UserService {

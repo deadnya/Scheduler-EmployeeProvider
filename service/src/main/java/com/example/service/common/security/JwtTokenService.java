@@ -19,6 +19,24 @@ import java.util.Date;
 import java.util.List;
 import java.util.function.Function;
 
+/**
+ * Service for handling JWT token operations including generation, validation, and management.
+ * <p>
+ * This service provides functionality for creating access and refresh tokens, validating tokens,
+ * managing token persistence, and cleaning up expired tokens. It integrates with the token repository
+ * to track token validity and logout status.
+ * </p>
+ *
+ * <p>Key responsibilities include:
+ * <ul>
+ *   <li>Generating JWT tokens with configurable expiration times</li>
+ *   <li>Extracting claims and validating tokens</li>
+ *   <li>Managing token revocation and cleanup</li>
+ *   <li>Handling refresh token operations</li>
+ *   <li>Scheduled cleanup of expired tokens</li>
+ * </ul>
+ * </p>
+ */
 @Component
 @RequiredArgsConstructor
 public class JwtTokenService {

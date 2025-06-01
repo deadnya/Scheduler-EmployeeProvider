@@ -27,6 +27,22 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 
+/**
+ * Service implementation for managing random user generations and their persistence.
+ * <p>
+ * This service handles the creation of random user generations, including:
+ * <ul>
+ *   <li>Generation entity creation and persistence</li>
+ *   <li>User entity processing and role assignment</li>
+ *   <li>Kafka event publishing for new generations</li>
+ *   <li>UUID generation for entities</li>
+ * </ul>
+ * </p>
+ *
+ * <p>The service ensures transactional integrity when creating new generations
+ * and their associated users, with proper error handling and logging.
+ * </p>
+ */
 @Service
 @RequiredArgsConstructor
 public class RandomGenerationServiceImpl implements RandomGenerationService {

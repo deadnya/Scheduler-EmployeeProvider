@@ -11,6 +11,22 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.web.authentication.logout.LogoutHandler;
 
+/**
+ * Custom logout handler that manages token invalidation during logout.
+ * <p>
+ * This handler processes logout requests by marking the associated JWT token as logged out
+ * in the token repository, preventing further use of the token even if it hasn't expired.
+ * </p>
+ *
+ * <p>Key features:
+ * <ul>
+ *   <li>Intercepts logout requests and processes the associated token</li>
+ *   <li>Marks tokens as logged out in the database</li>
+ *   <li>Handles cases where the Authorization header is missing or malformed</li>
+ *   <li>Provides error logging for troubleshooting</li>
+ * </ul>
+ * </p>
+ */
 @Configuration
 @RequiredArgsConstructor
 public class CustomLogoutHandler implements LogoutHandler {

@@ -7,6 +7,15 @@ import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+/**
+ * A custom PatternLayout that masks sensitive data in log messages.
+ * <p>
+ * This layout extends {@link PatternLayout} to provide functionality for masking
+ * sensitive information in log messages. It supports masking of specified fields
+ * as well as predefined patterns for common sensitive data like passwords, user IDs,
+ * and login information.
+ * </p>
+ */
 public class MaskingPatternLayout extends PatternLayout {
     private final List<String> sensitiveFields = new ArrayList<>();
 

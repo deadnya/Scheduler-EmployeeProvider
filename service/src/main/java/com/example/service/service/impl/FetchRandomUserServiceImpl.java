@@ -15,6 +15,23 @@ import org.springframework.http.HttpStatus;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 
+/**
+ * Service implementation for fetching and processing random users from an external API.
+ * <p>
+ * This scheduled service periodically retrieves random user data from an external service,
+ * processes the response, and persists the data using various mapper and service components.
+ * It handles errors gracefully and logs appropriate messages for different scenarios.
+ * </p>
+ *
+ * <p>Key responsibilities:
+ * <ul>
+ *   <li>Scheduled fetching of random user data</li>
+ *   <li>Polling external service with retry capabilities</li>
+ *   <li>Transforming and persisting user data</li>
+ *   <li>Error handling and logging</li>
+ * </ul>
+ * </p>
+ */
 @Service
 @RequiredArgsConstructor
 public class FetchRandomUserServiceImpl implements FetchRandomUserService {

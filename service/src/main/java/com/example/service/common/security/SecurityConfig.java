@@ -21,6 +21,26 @@ import org.springframework.security.crypto.password.NoOpPasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
+/**
+ * Main security configuration class for the application.
+ * <p>
+ * This class configures Spring Security with JWT authentication, defines access control rules,
+ * and sets up authentication providers. It also configures Swagger documentation endpoints to be
+ * publicly accessible.
+ * </p>
+ *
+ * <p>
+ * The configuration includes:
+ * <ul>
+ *   <li>JWT authentication filter setup</li>
+ *   <li>Public and secured endpoints definition</li>
+ *   <li>Stateless session management</li>
+ *   <li>Custom authentication provider</li>
+ *   <li>Exception handling for security violations</li>
+ *   <li>Logout configuration with custom handlers</li>
+ * </ul>
+ * </p>
+ */
 @Configuration
 @EnableWebSecurity
 @EnableMethodSecurity
