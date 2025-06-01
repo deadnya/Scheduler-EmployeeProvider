@@ -1,6 +1,8 @@
 package com.example.service.service.impl;
 
 import com.example.service.service.KafkaTopicService;
+import jakarta.annotation.PostConstruct;
+import jakarta.annotation.PreDestroy;
 import lombok.RequiredArgsConstructor;
 import org.apache.kafka.clients.admin.AdminClient;
 import org.apache.kafka.clients.admin.ListTopicsResult;
@@ -19,6 +21,17 @@ import java.util.concurrent.ExecutionException;
 public class KafkaTopicServiceImpl implements KafkaTopicService {
 
     private final KafkaAdmin kafkaAdmin;
+    private AdminClient adminClient;
+
+    @PostConstruct
+    public void init() {
+        this.adminClient = AdminClient.create(kafkaAdmin.getConfigurationProperties());
+    }
+
+    @PreDestroy
+    public void cleanup() {
+        if (adminClient != null) { adminClient.close(); }
+    }
 
     /**
      * Retrieves all topics available in the Kafka cluster. This method creates an {@link AdminClient}
@@ -33,9 +46,7 @@ public class KafkaTopicServiceImpl implements KafkaTopicService {
      * @throws InterruptedException If the operation is interrupted while waiting for the topic names.
      */
     public Set<String> getAllTopics() throws ExecutionException, InterruptedException {
-        try (AdminClient adminClient = AdminClient.create(kafkaAdmin.getConfigurationProperties())) {
-            ListTopicsResult listTopicsResult = adminClient.listTopics();
-            return listTopicsResult.names().get();
-        }
+        ListTopicsResult listTopicsResult = adminClient.listTopics();
+        return listTopicsResult.names().get();
     }
 }

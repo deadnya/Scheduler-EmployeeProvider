@@ -33,6 +33,7 @@ public class AuthServiceImpl implements AuthService {
 
     @Override
     public AuthResponseDTO refresh(RefreshRequestDTO request) {
+
         String username = jwtTokenService.extractUsername(request.getRefreshToken());
         User user = userService.findByUsername(username);
 

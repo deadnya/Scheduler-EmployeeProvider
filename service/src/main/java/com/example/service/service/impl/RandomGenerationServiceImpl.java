@@ -3,11 +3,13 @@ package com.example.service.service.impl;
 import checkpoint3.common.api.CreateResponseDTO;
 import com.example.service.common.exception.custom.BadRequestException;
 import com.example.service.common.exception.custom.InternalServerError;
+import com.example.service.common.security.JwtTokenService;
 import com.example.service.entity.GenerationInfo;
 import com.example.service.entity.RandomUserGeneration;
 import com.example.service.entity.Role;
 import com.example.service.entity.User;
 import com.example.service.mapper.RandomGenerationMapper;
+import com.example.service.mapper.UserMapper;
 import com.example.service.repository.RandomGenerationRepository;
 import com.example.service.repository.RoleRepository;
 import com.example.service.repository.UserRepository;
@@ -16,6 +18,8 @@ import com.example.service.service.RandomGenerationService;
 import com.example.service.service.UUIDService;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
@@ -27,11 +31,14 @@ import java.util.List;
 @RequiredArgsConstructor
 public class RandomGenerationServiceImpl implements RandomGenerationService {
 
+    private static final Logger logger = LoggerFactory.getLogger(RandomGenerationServiceImpl.class);
+
     private final RandomGenerationRepository randomGenerationRepository;
     private final UUIDService uuidService;
     private final KafkaService kafkaService;
     private final RandomGenerationMapper randomGenerationMapper;
     private final RoleRepository roleRepository;
+    private final UserMapper userMapper;
 
     @Value("${app.kafka.topics.employee.name}")
     private String employeeTopicName;
@@ -65,6 +72,8 @@ public class RandomGenerationServiceImpl implements RandomGenerationService {
             if (user.getId() == null) {
                 user.setId(user.getLogin().getUuid().replace("-", ""));
             }
+
+            logger.info("User created: {}", userMapper.toDTO(user));
         }
 
         randomGenerationRepository.save(randomGeneration);
