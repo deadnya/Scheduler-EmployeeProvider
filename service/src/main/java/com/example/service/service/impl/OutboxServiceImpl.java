@@ -48,7 +48,7 @@ public class OutboxServiceImpl implements OutboxService {
      * and {@link InvalidRequestException}.
      */
     @Override
-    @Scheduled(fixedRateString = "${services.checkpoint2.outbox.ratems}")
+    @Scheduled(fixedRateString = "${app.outbox.rate-ms}")
     @Transactional
     public void sendMessages() {
         try {

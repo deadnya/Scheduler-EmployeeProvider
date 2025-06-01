@@ -4,7 +4,7 @@ import checkpoint3.common.api.CreateResponseDTO;
 import checkpoint3.common.api.EmployeeApi;
 import checkpoint3.common.api.UserCreateDTO;
 import checkpoint3.common.api.UserDTO;
-import com.example.service.component.HTMLGenerationService;
+import com.example.service.service.HTMLGenerationService;
 import com.example.service.service.UserService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;

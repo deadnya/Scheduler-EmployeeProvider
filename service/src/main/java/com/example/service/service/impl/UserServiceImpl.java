@@ -66,10 +66,11 @@ public class UserServiceImpl implements UserService {
             throw new BadRequestException("One of the users is already in the system!");
         }
 
-        userRepository.findByLoginUsername(userCreateDTO.getLogin().getUsername())
-                .orElseThrow(
-                        () -> new BadRequestException(String.format("User with username: %s already exists", userCreateDTO.getLogin().getUsername()))
-                );
+        var existingUsername = userRepository.findByLoginUsername(userCreateDTO.getLogin().getUsername());
+
+        if (existingUsername.isPresent()) {
+            throw new BadRequestException(String.format("User with username: %s already exists", userCreateDTO.getLogin().getUsername()));
+        }
 
         var newUser = userMapper.toUser(userCreateDTO);
         newUser.setId(newUser.getLogin().getUuid().replace("-", ""));

@@ -1,0 +1,216 @@
+openapi: 3.1.0
+info:
+  title: Kafka Schemas
+  version: v0.0.0
+
+components:
+  schemas:
+    RandomUserGenerationDTO:
+      type: object
+      properties:
+        id:
+          type: string
+          maxLength: 32
+          description: Unique identifier for the generation record
+        users:
+          type: array
+          items:
+            $ref: '#/components/schemas/UserDTO'
+          description: List of generated users
+        info:
+          $ref: '#/components/schemas/GenerationInfoDTO'
+
+    GenerationInfoDTO:
+      type: object
+      properties:
+        seed:
+          type: string
+          description: Random seed used for generation
+        results:
+          type: integer
+          format: int64
+          description: Number of results generated
+        page:
+          type: integer
+          format: int64
+          description: Pagination page number
+        version:
+          type: string
+          description: Generator version
+
+    UserDTO:
+      type: object
+      properties:
+        id:
+          type: string
+          readOnly: true
+        roles:
+          type: array
+          items:
+            $ref: '#/components/schemas/RoleType'
+        gender:
+          $ref: '#/components/schemas/Gender'
+        name:
+          $ref: '#/components/schemas/NameDTO'
+        location:
+          $ref: '#/components/schemas/LocationDTO'
+        email:
+          type: string
+        login:
+          $ref: '#/components/schemas/LoginDTO'
+        dob:
+          $ref: '#/components/schemas/YearsPassedDTO'
+        registered:
+          $ref: '#/components/schemas/YearsPassedDTO'
+        phone:
+          type: string
+        cell:
+          type: string
+        userId:
+          $ref: '#/components/schemas/UserIDDTO'
+        picture:
+          $ref: '#/components/schemas/PictureDTO'
+        nat:
+          type: string
+
+    UserCreateDTO:
+      type: object
+      properties:
+        roles:
+          type: array
+          items:
+            $ref: '#/components/schemas/RoleType'
+        gender:
+          $ref: '#/components/schemas/Gender'
+        name:
+          $ref: '#/components/schemas/NameDTO'
+        location:
+          $ref: '#/components/schemas/LocationDTO'
+        email:
+          type: string
+        login:
+          $ref: '#/components/schemas/LoginDTO'
+        dob:
+          $ref: '#/components/schemas/YearsPassedDTO'
+        registered:
+          $ref: '#/components/schemas/YearsPassedDTO'
+        phone:
+          type: string
+        cell:
+          type: string
+        userId:
+          $ref: '#/components/schemas/UserIDDTO'
+        picture:
+          $ref: '#/components/schemas/PictureDTO'
+        nat:
+          type: string
+      required:
+        - email
+        - login
+
+    RoleType:
+      type: string
+      enum: [ ADMIN, USER ]
+
+    Gender:
+      type: string
+      enum: [ female, male ]
+
+    NameDTO:
+      type: object
+      properties:
+        title:
+          type: string
+        first:
+          type: string
+        last:
+          type: string
+
+    LocationDTO:
+      type: object
+      properties:
+        street:
+          $ref: '#/components/schemas/StreetDTO'
+        city:
+          type: string
+        state:
+          type: string
+        country:
+          type: string
+        postcode:
+          type: string
+        coordinates:
+          $ref: '#/components/schemas/CoordinatesDTO'
+        timezone:
+          $ref: '#/components/schemas/TimezoneDTO'
+
+    LoginDTO:
+      type: object
+      properties:
+        username:
+          type: string
+        password:
+          type: string
+        uuid:
+          type: string
+        salt:
+          type: string
+        md5:
+          type: string
+        sha1:
+          type: string
+        sha256:
+          type: string
+
+    YearsPassedDTO:
+      type: object
+      properties:
+        date:
+          type: string
+          format: date-time
+        age:
+          type: integer
+
+    UserIDDTO:
+      type: object
+      properties:
+        name:
+          type: string
+        value:
+          type: string
+
+    PictureDTO:
+      type: object
+      properties:
+        large:
+          type: string
+        medium:
+          type: string
+        thumbnail:
+          type: string
+
+    StreetDTO:
+      type: object
+      properties:
+        number:
+          type: integer
+        name:
+          type: string
+
+    CoordinatesDTO:
+      type: object
+      properties:
+        latitude:
+          type: number
+          format: float
+        longitude:
+          type: number
+          format: float
+
+    TimezoneDTO:
+      type: object
+      properties:
+        timezoneOffset:
+          type: string
+        timezoneDescription:
+          type: string

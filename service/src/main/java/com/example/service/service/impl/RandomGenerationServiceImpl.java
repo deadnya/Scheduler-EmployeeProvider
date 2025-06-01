@@ -2,20 +2,25 @@ package com.example.service.service.impl;
 
 import checkpoint3.common.api.CreateResponseDTO;
 import com.example.service.common.exception.custom.BadRequestException;
+import com.example.service.common.exception.custom.InternalServerError;
 import com.example.service.entity.GenerationInfo;
 import com.example.service.entity.RandomUserGeneration;
+import com.example.service.entity.Role;
 import com.example.service.entity.User;
+import com.example.service.mapper.RandomGenerationMapper;
 import com.example.service.repository.RandomGenerationRepository;
 import com.example.service.repository.RoleRepository;
 import com.example.service.repository.UserRepository;
+import com.example.service.service.KafkaService;
 import com.example.service.service.RandomGenerationService;
 import com.example.service.service.UUIDService;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
-import javax.naming.directory.InvalidAttributesException;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 
 @Service
@@ -23,8 +28,13 @@ import java.util.List;
 public class RandomGenerationServiceImpl implements RandomGenerationService {
 
     private final RandomGenerationRepository randomGenerationRepository;
-    private final UserRepository userRepository;
     private final UUIDService uuidService;
+    private final KafkaService kafkaService;
+    private final RandomGenerationMapper randomGenerationMapper;
+    private final RoleRepository roleRepository;
+
+    @Value("${app.kafka.topics.employee.name}")
+    private String employeeTopicName;
 
     @Override
     @Transactional
@@ -40,9 +50,26 @@ public class RandomGenerationServiceImpl implements RandomGenerationService {
         for (var user : users) {
             user.setRandomUserGeneration(randomGeneration);
             randomGeneration.getUsers().add(user);
+
+            if (user.getRoles() == null || user.getRoles().isEmpty()) {
+                var userRole = roleRepository.findByRole(Role.RoleType.USER).orElseThrow(
+                        () -> new InternalServerError("Default role USER not found")
+                );
+
+                var userRoles = new HashSet<Role>();
+                userRoles.add(userRole);
+
+                user.setRoles(userRoles);
+            }
+
+            if (user.getId() == null) {
+                user.setId(user.getLogin().getUuid().replace("-", ""));
+            }
         }
 
         randomGenerationRepository.save(randomGeneration);
+
+        kafkaService.send(employeeTopicName, randomGenerationMapper.toDTO(randomGeneration));
 
         return new CreateResponseDTO().id(randomGeneration.getId());
     }

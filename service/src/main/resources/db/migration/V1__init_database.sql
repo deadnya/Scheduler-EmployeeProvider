@@ -23,7 +23,7 @@ CREATE TABLE IF NOT EXISTS users (
     city VARCHAR(255),
     state VARCHAR(255),
     country VARCHAR(255),
-    postcode INT,
+    postcode VARCHAR(255),
     latitude FLOAT,
     longitude FLOAT,
     timezone_offset VARCHAR(255),

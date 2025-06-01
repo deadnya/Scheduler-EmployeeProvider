@@ -278,9 +278,6 @@ components:
           $ref: '#/components/schemas/PictureDTO'
         nat:
           type: string
-      required:
-        - email
-        - login
 
     UserCreateDTO:
       type: object
@@ -347,7 +344,7 @@ components:
         country:
           type: string
         postcode:
-          type: integer
+          type: string
         coordinates:
           $ref: '#/components/schemas/CoordinatesDTO'
         timezone:

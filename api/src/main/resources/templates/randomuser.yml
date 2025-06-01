@@ -1,0 +1,268 @@
+openapi: 3.1.0
+info:
+  title: API to fetch fetch random users
+  version: v0.0.0
+servers:
+  - url: https://randomuser.me
+    description: API to fetch random users
+paths:
+  /api:
+    get:
+      summary: Gets current exchange rate (not added queries yet tho)
+      tags:
+        - RandomUser
+      operationId: getRandomUsers
+      responses:
+        '200':
+          description: OK
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/RandomUserResponse"
+
+components:
+  schemas:
+    RandomUserResponse:
+      type: object
+      properties:
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/User'
+        info:
+          $ref: '#/components/schemas/GenerationInfo'
+      required:
+        - results
+        - info
+
+    User:
+      type: object
+      properties:
+        gender:
+          type: string
+          enum: [ female, male ]
+        name:
+          $ref: '#/components/schemas/Name'
+        location:
+          $ref: '#/components/schemas/Location'
+        email:
+          type: string
+          format: email
+          example: bratislava.kicanovic@example.com
+        login:
+          $ref: '#/components/schemas/Login'
+        dob:
+          $ref: '#/components/schemas/DateAge'
+        registered:
+          $ref: '#/components/schemas/DateAge'
+        phone:
+          type: string
+          example: "038-4413-783"
+        cell:
+          type: string
+          example: "068-8173-285"
+        id:
+          $ref: '#/components/schemas/UserId'
+        picture:
+          $ref: '#/components/schemas/Picture'
+        nat:
+          type: string
+          example: RS
+      required:
+        - gender
+        - name
+        - location
+        - email
+        - login
+        - dob
+        - registered
+        - phone
+        - cell
+        - id
+        - picture
+        - nat
+
+    Name:
+      type: object
+      properties:
+        title:
+          type: string
+          example: Ms
+        first:
+          type: string
+          example: Bratislava
+        last:
+          type: string
+          example: Kićanović
+      required:
+        - title
+        - first
+        - last
+
+    Location:
+      type: object
+      properties:
+        street:
+          $ref: '#/components/schemas/Street'
+        city:
+          type: string
+          example: Temerin
+        state:
+          type: string
+          example: Moravica
+        country:
+          type: string
+          example: Serbia
+        postcode:
+          type: string
+          example: "19584"
+        coordinates:
+          $ref: '#/components/schemas/Coordinates'
+        timezone:
+          $ref: '#/components/schemas/Timezone'
+      required:
+        - street
+        - city
+        - state
+        - country
+        - postcode
+        - coordinates
+        - timezone
+
+    Street:
+      type: object
+      properties:
+        number:
+          type: integer
+          example: 440
+        name:
+          type: string
+          example: Starih Ratnika
+      required:
+        - number
+        - name
+
+    Coordinates:
+      type: object
+      properties:
+        latitude:
+          type: string
+          example: "62.0181"
+        longitude:
+          type: string
+          example: "48.5012"
+      required:
+        - latitude
+        - longitude
+
+    Timezone:
+      type: object
+      properties:
+        offset:
+          type: string
+          example: "+5:30"
+        description:
+          type: string
+          example: Bombay, Calcutta, Madras, New Delhi
+      required:
+        - offset
+        - description
+
+    Login:
+      type: object
+      properties:
+        uuid:
+          type: string
+          format: uuid
+          example: 24fb0cd5-10ca-41f6-b973-f40cfee7626c
+        username:
+          type: string
+          example: bluezebra332
+        password:
+          type: string
+          example: iceman1
+        salt:
+          type: string
+          example: bXNh7ACM
+        md5:
+          type: string
+          example: b8c31282bbcc795070ae7237d664efdc
+        sha1:
+          type: string
+          example: cb8cacaf76e5dca61995573740102739a9180577
+        sha256:
+          type: string
+          example: 05c538fb20b09e84ed780d9733cd726772f2b1f06a00623b7e88ab80db8e593b
+      required:
+        - uuid
+        - username
+        - password
+        - salt
+        - md5
+        - sha1
+        - sha256
+
+    DateAge:
+      type: object
+      properties:
+        date:
+          type: string
+          format: date-time
+          example: 1946-06-08T05:06:21.452Z
+        age:
+          type: integer
+          example: 78
+      required:
+        - date
+        - age
+
+    UserId:
+      type: object
+      properties:
+        name:
+          type: string
+          example: SID
+        value:
+          type: string
+          example: "475433338"
+      required:
+        - name
+        - value
+
+    Picture:
+      type: object
+      properties:
+        large:
+          type: string
+          example: https://randomuser.me/api/portraits/women/94.jpg
+        medium:
+          type: string
+          example: https://randomuser.me/api/portraits/med/women/94.jpg
+        thumbnail:
+          type: string
+          example: https://randomuser.me/api/portraits/thumb/women/94.jpg
+      required:
+        - large
+        - medium
+        - thumbnail
+
+    GenerationInfo:
+      type: object
+      properties:
+        seed:
+          type: string
+          example: f8ab3d6a09a8c77c
+        results:
+          type: integer
+          example: 1
+        page:
+          type: integer
+          example: 1
+        version:
+          type: string
+          example: "1.4"
+      required:
+        - seed
+        - results
+        - page
+        - version

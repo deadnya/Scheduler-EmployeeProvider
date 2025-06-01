@@ -20,15 +20,13 @@ public interface UserMapper {
     @Mapping(target = "roles", ignore = true)
     User toUser(UserCreateDTO userCreateDTO);
 
-    NameDTO toDTO(Name name);
-    LocationDTO toDTO(Location location);
-    StreetDTO toDTO(Street street);
-    CoordinatesDTO toDTO(Coordinates coordinates);
-    TimezoneDTO toDTO(Timezone timezone);
-    LoginDTO toDTO(Login login);
-    YearsPassedDTO toDTO(YearsPassed yearsPassed);
-    UserIDDTO toDTO(UserID userID);
-    PictureDTO toDTO(Picture picture);
+    @Mapping(source = "id", target = "userId")
+    @Mapping(target = "id", ignore = true)
+    User toUser(checkpoint3.common.random.User userCreateDTO);
+
+    @Mapping(source = "offset", target = "timezoneOffset")
+    @Mapping(source = "description", target = "timezoneDescription")
+    Timezone toTimezone(checkpoint3.common.random.Timezone timezone);
 
     default OffsetDateTime map(LocalDateTime localDateTime) {
         if (localDateTime == null) { return null; }

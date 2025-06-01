@@ -22,13 +22,13 @@ import java.util.concurrent.*;
 @Slf4j
 public class PollingServiceImpl implements PollingService {
 
-    @Value("${services.checkpoint2.polling.retries}")
+    @Value("${app.polling.retries}")
     private int maxRetries;
 
-    @Value("${services.checkpoint2.polling.interval}")
+    @Value("${app.polling.interval}")
     private Duration retryInterval;
 
-    @Value("${services.checkpoint2.polling.timeout}")
+    @Value("${app.polling.timeout}")
     private Duration timeout;
 
     private final ExecutorService executorService = Executors.newFixedThreadPool(1);

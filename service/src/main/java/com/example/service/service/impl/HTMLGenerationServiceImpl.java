@@ -1,8 +1,8 @@
-package com.example.service.component.impl;
+package com.example.service.service.impl;
 
 import checkpoint3.common.api.UserDTO;
 import com.example.service.common.exception.custom.NotFoundException;
-import com.example.service.component.HTMLGenerationService;
+import com.example.service.service.HTMLGenerationService;
 import freemarker.template.Template;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -13,7 +13,7 @@ import java.util.Map;
 
 @Service
 @RequiredArgsConstructor
-public class HTMLGeneratorImpl implements HTMLGenerationService {
+public class HTMLGenerationServiceImpl implements HTMLGenerationService {
 
     private final FreeMarkerConfigurer freemarkerConfigurer;
 

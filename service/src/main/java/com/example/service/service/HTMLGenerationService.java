@@ -1,4 +1,4 @@
-package com.example.service.component;
+package com.example.service.service;
 
 import checkpoint3.common.api.UserDTO;
 

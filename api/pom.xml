@@ -106,6 +106,52 @@
 							</configOptions>
 						</configuration>
 					</execution>
+					<execution>
+						<id>generate-kafka-schemas</id>
+						<goals>
+							<goal>generate</goal>
+						</goals>
+						<configuration>
+							<inputSpec>src/main/resources/templates/kafka.yml</inputSpec>
+							<generatorName>spring</generatorName>
+							<apiPackage>checkpoint3.common.kafka</apiPackage>
+							<modelPackage>checkpoint3.common.kafka</modelPackage>
+							<library>spring-boot</library>
+							<supportingFilesToGenerate>
+								ApiUtil.java
+							</supportingFilesToGenerate>
+							<configOptions>
+								<openApiNullable>false</openApiNullable>
+								<useJakartaEe>true</useJakartaEe>
+								<skipValidateSpec>true</skipValidateSpec>
+								<generateApis>false</generateApis>
+								<generateSupportingFiles>false</generateSupportingFiles>
+							</configOptions>
+						</configuration>
+					</execution>
+					<execution>
+						<id>generate-random-users-api</id>
+						<goals>
+							<goal>generate</goal>
+						</goals>
+						<configuration>
+							<inputSpec>src/main/resources/templates/randomuser.yml</inputSpec>
+							<generatorName>spring</generatorName>
+							<apiPackage>checkpoint3.common.random</apiPackage>
+							<modelPackage>checkpoint3.common.random</modelPackage>
+							<library>spring-cloud</library>
+							<supportingFilesToGenerate>
+								ApiUtil.java
+							</supportingFilesToGenerate>
+							<configOptions>
+								<openApiNullable>false</openApiNullable>
+								<useJakartaEe>true</useJakartaEe>
+								<skipValidateSpec>true</skipValidateSpec>
+								<useSpringBoot3>true</useSpringBoot3>
+								<interfaceOnly>true</interfaceOnly>
+							</configOptions>
+						</configuration>
+					</execution>
 				</executions>
 			</plugin>
 		</plugins>
